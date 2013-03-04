@@ -48,11 +48,15 @@ badges.mozilla.org is alpha testing a simple award issuing API. Until I get arou
          "errors": {"me@lmorchard.com": "ALREADYAWARDED"}}
 
 7. Some common error conditions:
+
     * `403 Forbidden`, if you've used the wrong user/pass.
     * `403 Forbidden`, if you try to award a badge for which you haven't go permission.
     * `400 Bad Request`, if your request body is invalid JSON or is missing the `emails` field.
 
-8. On a successful POST, you should receive a `200 OK` response with an `application/json` body. 
+    The response bodies for these will be `text/plain` and should offer some English description of the issue.
+
+8. On a successful POST, you should receive a `200 OK` response with an `application/json` body.
+ 
     * The resulting object should have two root keys: `successes` and `errors`. 
     * `successes` will offer a mapping of email address with a description of a successful award
         * `AWARDED` for an email associated with an existing account
@@ -60,3 +64,5 @@ badges.mozilla.org is alpha testing a simple award issuing API. Until I get arou
     * `errors` will offer a mapping of email addresses for which awarding failed:
         * `ALREADYAWARDED` for an email to which a unique badge has already been awarded
         * `EXCEPTION {msg}` as a catch-all for anything else that might go wrong during the process
+
+    There is not yet an API for querying whether a given email address has already been awarded a badge. So, It's best to create the badge as "unique" and either track previous awards locally or just go ahead and attempt duplicate awards and accept the `ALREADYAWARDED` error.
